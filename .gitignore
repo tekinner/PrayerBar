@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+
+# Diyanet's own documents, kept only on this Mac
+docs/API-notes.md
+docs/AwqatSalah-API-Guide.pdf
+docs/openapi-v1.json
