@@ -8,7 +8,7 @@ The menu bar text turns orange 45 minutes before the next prayer and red 15 minu
 
 ## Install
 
-Needs macOS 14 or later. Installing a newer version the same way updates the app and keeps your settings.
+Needs only macOS 14 or later, not Xcode. Installing a newer version the same way updates the app and keeps your settings.
 
 **With Terminal**, paste this line and enter your Mac password when asked:
 
@@ -24,9 +24,9 @@ PrayerBar then appears in the menu bar. Click it, open Settings, and search for 
 
 To uninstall, quit PrayerBar and move it from Applications to the Trash.
 
-## Build it yourself
+## For developers: build it yourself
 
-Needs Xcode 16 or later. Open `PrayerBar.xcodeproj` and press Cmd-R. The first build downloads the Adhan library from
+You don't need this to use the app. Building needs Xcode 16 or later. Open `PrayerBar.xcodeproj` and press Cmd-R. The first build downloads the Adhan library from
 GitHub. There is no Dock icon; look for the moon in the menu bar.
 
 `scripts/package.sh 1.2.3` builds the installer. To publish a release, create one on GitHub with a new
