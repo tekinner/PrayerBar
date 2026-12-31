@@ -10,7 +10,7 @@ struct PrayerBarApp: App {
             MenuView(store: store)
         } label: {
             if let title = store.title {
-                Text(title)
+                MenuBarTitle(text: title, urgency: store.urgency)
             } else {
                 Image(systemName: "moon.stars")
             }

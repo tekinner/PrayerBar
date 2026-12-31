@@ -90,6 +90,10 @@ final class PrayerStore {
         }
     }
 
+    var urgency: Urgency {
+        next.map { Urgency(from: now, to: $0.date) } ?? .normal
+    }
+
     /// The time on the chosen location's clock, which may not be the Mac's.
     func time(of event: PrayerEvent) -> String {
         language.time(event.date, in: location?.timeZone ?? .current)

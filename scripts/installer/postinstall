@@ -1,0 +1,8 @@
+#!/bin/bash
+# Replaces a running copy with the new one, and shows a first-time user where the app is.
+user=$(stat -f %Su /dev/console)
+[ "$user" = root ] && exit 0
+uid=$(id -u "$user")
+pkill -x -u "$uid" PrayerBar && sleep 1
+launchctl asuser "$uid" sudo -u "$user" open /Applications/PrayerBar.app
+exit 0

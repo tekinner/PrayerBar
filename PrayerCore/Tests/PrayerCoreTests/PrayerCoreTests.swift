@@ -132,11 +132,9 @@ final class PrayerCalculatorTests: XCTestCase {
             try XCTUnwrap(PrayerCalculator(location: newYork, method: method)
                 .day(containing: at("2026-12-30T12:00:00-05:00")))
         }
-        let league = try day(.muslimWorldLeague), isna = try day(.northAmerica), france = try day(.france)
+        let league = try day(.muslimWorldLeague), isna = try day(.northAmerica)
         XCTAssertLessThan(league.events[0].date, isna.events[0].date)
-        XCTAssertLessThan(isna.events[0].date, france.events[0].date)
         XCTAssertGreaterThan(league.events[5].date, isna.events[5].date)
-        XCTAssertGreaterThan(isna.events[5].date, france.events[5].date)
     }
 
     func testUmmAlQuraIshaIsLaterInRamadan() throws {
@@ -153,6 +151,18 @@ final class PrayerCalculatorTests: XCTestCase {
         let tromso = PrayerCalculator(location: location(69.6492, 18.9553, "Europe/Oslo", "NO"))
         XCTAssertNil(tromso.day(containing: at("2027-06-21T12:00:00+02:00")))
         XCTAssertNil(tromso.next(after: at("2027-06-21T12:00:00+02:00")))
+    }
+}
+
+final class UrgencyTests: XCTestCase {
+    func testChangesAt45And15Minutes() {
+        let now = Date(timeIntervalSince1970: 0)
+        func urgency(_ minutes: Double) -> Urgency { Urgency(from: now, to: now + minutes * 60) }
+        XCTAssertEqual(urgency(45.1), .normal)
+        XCTAssertEqual(urgency(45), .soon)
+        XCTAssertEqual(urgency(15.1), .soon)
+        XCTAssertEqual(urgency(15), .imminent)
+        XCTAssertEqual(urgency(0.1), .imminent)
     }
 }
 

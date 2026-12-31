@@ -1,23 +1,42 @@
 # PrayerBar
 
 A macOS menu bar app that shows the next prayer time, in Turkish or English. There is no account: choose a location
-and it calculates the times on the Mac, closely following Diyanet's timetable. Settings also offers 13 other calculation
+and it calculates the times on the Mac, closely following Diyanet's timetable. Settings also offers nine other calculation
 methods, and a notification 5 to 60 minutes before the current prayer's time ends.
 
-## Run it
+The menu bar text turns orange 45 minutes before the next prayer and red 15 minutes before it.
 
-Needs macOS 14 and Xcode 16 or later.
+## Install
 
-1. Open `PrayerBar.xcodeproj` and press Cmd-R. The first build downloads the Adhan library from GitHub.
-   There is no Dock icon; look for the moon in the menu bar.
-2. Click it, open Settings, and search for your city or choose "Use My Location".
+Needs macOS 14 or later. Installing a newer version the same way updates the app and keeps your settings.
 
-To keep it, copy the built app to Applications (Product > Show Build Folder in Finder), then turn on "Open at login".
+**With Terminal**, paste this line and enter your Mac password when asked:
+
+```sh
+curl -fL https://github.com/tekinner/PrayerBar/releases/latest/download/PrayerBar.pkg -o /tmp/PrayerBar.pkg && sudo installer -pkg /tmp/PrayerBar.pkg -target /
+```
+
+**Without Terminal**, download [PrayerBar.pkg](https://github.com/tekinner/PrayerBar/releases/latest/download/PrayerBar.pkg)
+and open it. The package isn't signed with a paid Apple developer account, so macOS blocks it the first time. Open System
+Settings > Privacy & Security, scroll down and click Open Anyway.
+
+PrayerBar then appears in the menu bar. Click it, open Settings, and search for your city or choose "Use My Location".
+
+To uninstall, quit PrayerBar and move it from Applications to the Trash.
+
+## Build it yourself
+
+Needs Xcode 16 or later. Open `PrayerBar.xcodeproj` and press Cmd-R. The first build downloads the Adhan library from
+GitHub. There is no Dock icon; look for the moon in the menu bar.
+
+`scripts/package.sh 1.2.3` builds the installer. To publish a release, push a tag such as `v1.2.3`; GitHub Actions tests,
+builds and publishes it.
 
 ## Layout
 
 - `PrayerBar/`: the app (SwiftUI, location search)
 - `PrayerCore/`: calculation, language and tests, no UI. Run `swift test` in that folder.
+- `scripts/`: builds the installer
 - `docs/Calculation.md`: the rules used and how close they come to Diyanet
 
 ## Good to know

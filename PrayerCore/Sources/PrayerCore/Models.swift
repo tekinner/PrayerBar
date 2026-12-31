@@ -31,6 +31,20 @@ public struct PrayerEvent: Equatable, Identifiable, Sendable {
     public var id: Prayer { prayer }
 }
 
+/// How close the next prayer is, shown as a color in the menu bar.
+public enum Urgency: Equatable, Sendable {
+    case normal, soon, imminent
+
+    /// Counts minutes as the countdown does, rounded up, so the color and the text change together.
+    public init(from now: Date, to date: Date) {
+        switch (date.timeIntervalSince(now) / 60).rounded(.up) {
+        case ...15: self = .imminent
+        case ...45: self = .soon
+        default: self = .normal
+        }
+    }
+}
+
 public struct PrayerDay: Equatable, Sendable {
     public let events: [PrayerEvent]
     /// True when Fajr or Isha comes from the approximate high-latitude rule.

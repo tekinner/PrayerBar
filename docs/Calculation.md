@@ -1,8 +1,8 @@
 # How the times are calculated
 
 Prayer times are astronomy: the sun's position gives them, and each authority publishes the angles and margins it uses.
-`PrayerMethod.swift` lists the methods the app offers. All but two use Adhan's values unchanged. France (UOIF) is 12° for Fajr
-and Isha, and Jafari is 16° Fajr, 4° Maghrib and 14° Isha. Umm al-Qura's Isha is 90 minutes after Maghrib, or 120 in
+`PrayerMethod.swift` lists the methods the app offers. They use Adhan's values, with
+two exceptions: Diyanet has the extra rules below, and Umm al-Qura's Isha is 90 minutes after Maghrib, or 120 in
 Ramadan. Every method uses the earlier Asr (shadow equal to the object's length). Only the Diyanet method was compared
 with an official timetable; the rest of this page is about it.
 
