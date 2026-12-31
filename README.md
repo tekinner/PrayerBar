@@ -29,8 +29,8 @@ To uninstall, quit PrayerBar and move it from Applications to the Trash.
 Needs Xcode 16 or later. Open `PrayerBar.xcodeproj` and press Cmd-R. The first build downloads the Adhan library from
 GitHub. There is no Dock icon; look for the moon in the menu bar.
 
-`scripts/package.sh 1.2.3` builds the installer. To publish a release, push a tag such as `v1.2.3`; GitHub Actions tests,
-builds and publishes it.
+`scripts/package.sh 1.2.3` builds the installer. To publish a release, create one on GitHub with a new
+tag such as `v1.2.3`. GitHub Actions then tests and builds that version and adds the installer in about three minutes.
 
 ## Layout
 
